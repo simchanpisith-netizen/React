@@ -1,8 +1,13 @@
-import React from 'react'
+
 
 const Home = () => {
   return (
-    <div>Home Page</div>
+    <div>
+      
+      <div><a href="/products">Product Page</a></div>
+    </div>
+    
+    
   )
 }
 

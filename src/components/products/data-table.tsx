@@ -26,6 +26,13 @@ export function DataTable<TData extends RowData>({
     features,
     data,
     columns,
+
+    initialState: {
+      pagination: {
+        pageIndex: 0,
+        pageSize: 100,
+      },
+    }
   })
 
   return (

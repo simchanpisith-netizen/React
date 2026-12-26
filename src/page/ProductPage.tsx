@@ -7,6 +7,7 @@ import { Spinner } from '../components/ui/spinner'
 import { fetchProduct } from '../services/product.service'
 import { Input } from '../components/ui/input'
 import ProductForm from '../components/products/ProductForm'
+import { CircleFadingPlus, Search } from 'lucide-react'
 
 
 
@@ -19,7 +20,10 @@ const ProductPage = () => {
 
   
 
-  const query = useQuery({ queryKey: ['products', search], queryFn: ()=> fetchProduct(searchInput) })
+  const query = useQuery({ 
+    queryKey: ['products', search], 
+    queryFn: ()=> fetchProduct(searchInput) 
+  });
 
   if (query.isLoading) {
     return <div className="flex items-center justify-center"><Spinner className="size-8" /></div>
@@ -54,13 +58,17 @@ const ProductPage = () => {
   return (
     
     <div >
-      <div className=" mb-4 flex items-center justify-between">
+      <div className="flex justify-between ">
       <div className="flex gap-3 mb-4">
-      <Input className='w-2xs' onChange={(e)=> useSearchInput(e.target.value)}></Input>
-      <Button onClick={()=> handlesearch()}>Search</Button>
+      <Input 
+        className='w-2xs' 
+        onChange={(e)=> useSearchInput(e.target.value)}
+        value={searchInput}
+        />
+      <Button onClick={()=> handlesearch()}><Search />Search</Button>
       </div>
       
-        <Button onClick={()=> setOpen(true)}>Create Product</Button>
+        <Button onClick={()=> setOpen(true)}><CircleFadingPlus />Create Product</Button>
       </div>
       
 

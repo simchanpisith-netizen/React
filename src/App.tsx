@@ -10,6 +10,7 @@ import {
   QueryClient,
   QueryClientProvider,
 } from '@tanstack/react-query'
+import Category from './page/Category'
 
 
 const queryClient = new QueryClient()
@@ -60,12 +61,13 @@ function App() {
 
         <Route element={< DashBoardLayout/>}>
           <Route path="/products" element={<ProductPage />} />
+          <Route path="/categories" element={<Category />} />
         </Route>
 
         <Route path="/users" element={<User />} />
         
       </Routes>
-      <div className="ml-6 p-6 flex gap-6">
+      {/* <div className="ml-6 p-6 flex gap-6">
         {products.map((item) => (
           <ProductCard
             key={item.id}
@@ -75,7 +77,7 @@ function App() {
             imageUrl={item.imageUrl}
           />
         ))}
-      </div>
+      </div> */}
       
 
     </BrowserRouter>

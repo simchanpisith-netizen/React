@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import z from 'zod'
 import { useForm } from "@tanstack/react-form"
 import { 
@@ -24,6 +24,7 @@ import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import { useCategoryQuery } from '../../hooks/useCategoryQuery';
+import { useCreateProduct } from '../../hooks/useProduct';
 
 
 
@@ -43,8 +44,12 @@ interface Props {
 }
 
 const ProductForm = ({ open, setOpen }: Props) => {
-  const {data, isLoading} = useCategoryQuery()
-  
+
+  const [isLoading, setIsLoading] = useState(false)
+  const {data } = useCategoryQuery()
+  console.log("Category Data", data)
+
+  const{mutate: createProductmutate} = useCreateProduct()
 
   const form = useForm({
     defaultValues: {
@@ -58,6 +63,16 @@ const ProductForm = ({ open, setOpen }: Props) => {
     },
     onSubmit: async ({ value }) => {
       console.log("Value",value)
+      setIsLoading(true)
+      createProductmutate(value, {
+        onSuccess: () => {
+          setOpen(false)
+          form.reset()
+        },
+        onSettled: () => {
+          setIsLoading(false)
+        }
+      })
     },
   })
 
@@ -71,7 +86,7 @@ const ProductForm = ({ open, setOpen }: Props) => {
             <DialogDescription>Product Information Detail</DialogDescription>
           </DialogHeader>
         <form
-          id="form-tanstack-input"
+          id="product-form"
           onSubmit={(e) => {
             e.preventDefault()
             form.handleSubmit()
@@ -124,6 +139,7 @@ const ProductForm = ({ open, setOpen }: Props) => {
                       name={field.name}
                       value={field.state.value}
                       onBlur={field.handleBlur}
+                      type={"number"}
                       onChange={(e) => field.handleChange(e.target.valueAsNumber)}
                       aria-invalid={isInvalid}
                       placeholder="Enter product price"
@@ -153,6 +169,7 @@ const ProductForm = ({ open, setOpen }: Props) => {
                       id="form-tanstack-input-username"
                       name={field.name}
                       value={field.state.value}
+                      type={"number"}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.valueAsNumber)}
                       aria-invalid={isInvalid}
@@ -196,11 +213,15 @@ const ProductForm = ({ open, setOpen }: Props) => {
                           aria-invalid={isInvalid}
                           className="min-w-30"
                         >
-                          <SelectValue placeholder="Select" />
+                          <SelectValue placeholder="Select">
+                            {data.data.find(
+                                (category) => category.id === field.state.value)?.name
+                            }
+                          </SelectValue>
                         </SelectTrigger>
-                        <SelectContent position="item-aligned">
-                          {data.data.map(category => (
-                            <SelectItem value={category.id}> {category.name}
+                        <SelectContent >
+                          {data.data.map((category, index) => (
+                            <SelectItem key={index} value={String(category.id)}> {category.name}
                             </SelectItem>
                           ))}
                           
