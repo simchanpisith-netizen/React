@@ -11,6 +11,7 @@ import {
   QueryClientProvider,
 } from '@tanstack/react-query'
 import Category from './page/Category'
+import { Toaster } from './components/ui/sonner'
 
 
 const queryClient = new QueryClient()
@@ -81,6 +82,7 @@ function App() {
       
 
     </BrowserRouter>
+    <Toaster />
     </QueryClientProvider>
 
   )

@@ -13,18 +13,18 @@ import {
   SidebarHeader,
   SidebarRail,
 } from "@/components/ui/sidebar"
-import { GalleryVerticalEndIcon, AudioLinesIcon, TerminalIcon, TerminalSquareIcon, BotIcon, BookOpenIcon, Settings2Icon, FrameIcon, PieChartIcon, MapIcon } from "lucide-react"
+import { GalleryVerticalEndIcon, AudioLinesIcon, TerminalIcon, TerminalSquareIcon, BotIcon, BookOpenIcon, Settings2Icon, FrameIcon, PieChartIcon, MapIcon, Package } from "lucide-react"
 
 // This is sample data.
 const data = {
   user: {
-    name: "shadcn",
-    email: "m@example.com",
+    name: "admin",
+    email: "admin@example.com",
     avatar: "/avatars/shadcn.jpg",
   },
   teams: [
     {
-      name: "Acme Inc",
+      name: "Dashboard",
       logo: (
         <GalleryVerticalEndIcon
         />
@@ -50,21 +50,21 @@ const data = {
   ],
   navMain: [
     {
-      title: "Category",
-      url: "#",
+      title: "Product",
+      
+      
       icon: (
-        <TerminalSquareIcon
-        />
+        <Package />
       ),
       isActive: true,
       items: [
         {
-          title: "iPhone",
-          url: "/users",
+          title: "Category",
+          url: "/categories",
         },
         {
-          title: "Computer",
-          url: "#",
+          title: "Products",
+          url: "/products",
         },
         {
           title: "Mac",

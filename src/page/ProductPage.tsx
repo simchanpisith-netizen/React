@@ -1,6 +1,6 @@
 import  { useEffect, useState } from 'react'
 import { Button } from '../components/ui/button'
-import { DataTable } from '../components/products/data-table'
+import { DataTable } from '../components/data-table'
 import { columns } from '../components/products/Columns'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Spinner } from '../components/ui/spinner'
@@ -26,7 +26,8 @@ const ProductPage = () => {
   });
 
   if (query.isLoading) {
-    return <div className="flex items-center justify-center"><Spinner className="size-8" /></div>
+    return <div className="flex items-center justify-center">
+      <Spinner className="size-8" /></div>
   }
 
 
