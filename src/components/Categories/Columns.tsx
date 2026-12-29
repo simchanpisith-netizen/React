@@ -22,13 +22,13 @@ import type Category from "../../page/Category";
 // You can use a Zod schema here if you want.
 
 interface Props {
-  onEdit: (row: ICategory) => void;
-  
+  onEdit: (category: ICategory) => void;
+  onDelete: (category: ICategory) => void;
 }
 
 // Use `accessor` for data columns and `display` for columns without one.
 
-export const columns =({ onEdit }: Props) : ColumnDef<Category>[] => [
+export const columns =({ onEdit, onDelete }: Props) : ColumnDef<Category>[] => [
   {
     accessorKey: "id",
     header: "ID",
@@ -42,9 +42,9 @@ export const columns =({ onEdit }: Props) : ColumnDef<Category>[] => [
     cell: ({ row }) => <div>{format(new Date(row.original.createdAt), "hh:mm a dd-MM-yyyy")}</div>
   },
   {
-    id: "actions",
+    header: "Actions",
     cell: ({ row }) => {
-      console.log("Row Data", row)
+      
        return (
         <DropdownMenu>
           <DropdownMenuTrigger
@@ -57,7 +57,8 @@ export const columns =({ onEdit }: Props) : ColumnDef<Category>[] => [
             <DropdownMenuGroup>
               <DropdownMenuLabel>Actions</DropdownMenuLabel>
               <DropdownMenuItem onClick={() => onEdit(row.original)}><SquarePen />Edit</DropdownMenuItem>
-              <DropdownMenuItem variant="destructive"><Trash2 />
+              <DropdownMenuItem variant="destructive" onClick={()=> onDelete(row.original)}> 
+                <Trash2 />
               Delete
               </DropdownMenuItem>
             </DropdownMenuGroup>

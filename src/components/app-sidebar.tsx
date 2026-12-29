@@ -66,18 +66,18 @@ const data = {
           title: "Products",
           url: "/products",
         },
-        {
-          title: "Mac",
-          url: "#",
-        },
-        {
-          title: "Camera",
-          url: "#",
-        },
-        {
-          title: "Laptop",
-          url: "#",
-        },
+        // {
+        //   title: "Mac",
+        //   url: "#",
+        // },
+        // {
+        //   title: "Camera",
+        //   url: "#",
+        // },
+        // {
+        //   title: "Laptop",
+        //   url: "#",
+        // },
       ],
     },
     // {

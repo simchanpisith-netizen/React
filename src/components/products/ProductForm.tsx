@@ -25,6 +25,7 @@ import { Input } from '../ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import { useCategoryQuery } from '../../hooks/useCategoryQuery';
 import { useCreateProduct } from '../../hooks/useProduct';
+import { toast } from 'sonner';
 
 
 
@@ -66,6 +67,7 @@ const ProductForm = ({ open, setOpen }: Props) => {
       setIsLoading(true)
       createProductmutate(value, {
         onSuccess: () => {
+          toast.success("Product created successfully")
           setOpen(false)
           form.reset()
         },

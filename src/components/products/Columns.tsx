@@ -63,10 +63,9 @@ export const columns = columnHelper.columns([
   }),
   columnHelper.accessor("category", {
     header: "Category",
-    cell: ({ row }) => 
-    <div>
-      {row.original.category.name}
-    </div>
+    cell: ({ row }) => {
+  return row.original.category?.name ?? "No Category";
+}
   }),
 
     columnHelper.display({
