@@ -243,7 +243,7 @@ const ProductForm = ({ open, setOpen }: Props) => {
               <DialogClose asChild>
                 <Button variant="outline">Cancel</Button>
               </DialogClose>
-              <Button className="bg-blue-500" type="submit" form="product-form">
+              <Button className="bg-black" type="submit" form="product-form">
                 Save
               </Button>
             </Field>

@@ -11,21 +11,30 @@ import { toast } from "sonner";
 
 import { Spinner } from "../components/ui/spinner";
 import ConfirmDelete from "../components/Categories/ConfirmDelete";
+import { Input } from "../components/ui/input";
+import { Search, SquarePlus } from "lucide-react";
+import { useDebounce } from 'use-debounce';
+
 
 
 
 
 const Category = () => {
 
-  const {data,isLoading} = useCategoryQuery();
+  
 
   const{mutate: deleteCategoryMutate} = useDeleteCategory();
   
   
   const [category, setCategory] = useState<ICategory | undefined>(undefined);
   const [isDelete, setIsDelete] = useState(false);
-
   const [isOpen, setOpen] = useState(false);
+
+  const [searchInput, setSearchInput] = useState("")
+  const [value] = useDebounce(searchInput, 1000);
+  console.log("search",value)
+  const {data,isLoading} = useCategoryQuery(value);
+
 
     // Loading Spinner
   if (isLoading) {
@@ -67,8 +76,18 @@ const Category = () => {
   
   return (
     <div>
-      <div className="mb-4 mr-4 flex justify-end">
-        <Button onClick={() => setOpen(true)} >Create Category</Button>
+      <div className="flex justify-between mb-4">
+      <div className="flex  gap-2 ">
+        
+        <Input
+        value={searchInput} onChange={(e) => setSearchInput(e.target.value)}
+        className='w-2xs'
+        placeholder="Search"
+        />
+        <Button><Search/>Search</Button>
+        
+      </div>
+      <Button onClick={() => setOpen(true)} ><SquarePlus />Create Category</Button>
       </div>
       
 

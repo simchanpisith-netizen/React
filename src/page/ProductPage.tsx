@@ -62,7 +62,8 @@ const ProductPage = () => {
       <div className="flex justify-between ">
       <div className="flex gap-3 mb-4">
       <Input 
-        className='w-2xs' 
+        className='w-2xs'
+        placeholder='Search ' 
         onChange={(e)=> useSearchInput(e.target.value)}
         value={searchInput}
         />

@@ -4,10 +4,10 @@ import { createCategory, deleteCategory, getCategories, updateCategory } from '.
 
 
 
-export const useCategoryQuery = () => {
+export const useCategoryQuery = (search?: string) => {
   return useQuery({
-    queryKey: ['categories'],
-    queryFn: getCategories
+    queryKey: ['categories',search],
+    queryFn: ()=> getCategories(search),
   })
 }
 

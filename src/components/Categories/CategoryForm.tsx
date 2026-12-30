@@ -38,7 +38,7 @@ interface Props  {
 
 export function CategoryForm({ open, setOpen, category }: Props) {
 
-    console.log("Category Form", category)
+    
 
     const {mutate: createCategoryMutation} = useCreateCategory();
     const { mutate: updateCategoryMutation } = useUpdateCategory();
@@ -79,12 +79,13 @@ export function CategoryForm({ open, setOpen, category }: Props) {
     
   })
 
-  useEffect(()=> {
-    if(!category){
-      form.reset();
-    }
-
-  },[category])
+  useEffect(() => {
+  if (open) {
+    form.reset({
+      name: category?.name ?? "",
+    });
+  }
+  }, [category?.id, category?.name, open]);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -92,9 +93,9 @@ export function CategoryForm({ open, setOpen, category }: Props) {
         
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle>Create Category</DialogTitle>
+            <DialogTitle>{category ? 'Edit':'Create'} Category</DialogTitle>
             <DialogDescription>
-              Enter the details for the new category.
+              Enter category information.
             </DialogDescription>
           </DialogHeader>
             <form
@@ -113,7 +114,7 @@ export function CategoryForm({ open, setOpen, category }: Props) {
                 return (
                   <Field data-invalid={isInvalid}>
                     <FieldLabel htmlFor="form-tanstack-input-username">
-                      Category Name
+                      
                     </FieldLabel>
                     <Input
                       id="form-tanstack-input-username"
@@ -140,7 +141,7 @@ export function CategoryForm({ open, setOpen, category }: Props) {
           <DialogFooter>
             <DialogClose render={<Button variant="outline">Cancel</Button>} />
             <Button type="submit" form="category-form">
-              Save changes
+              {category ? 'Save':'Create'}
             </Button>
           </DialogFooter>
         </DialogContent>

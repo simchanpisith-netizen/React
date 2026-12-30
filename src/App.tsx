@@ -12,6 +12,8 @@ import {
 } from '@tanstack/react-query'
 import Category from './page/Category'
 import { Toaster } from './components/ui/sonner'
+import LoginPage from './page/LoginPage'
+import DashboardPage from './page/DashboardPage'
 
 
 const queryClient = new QueryClient()
@@ -57,15 +59,18 @@ function App() {
           <BrowserRouter>
       <Routes>
         <Route element={< MainLayout/>}>
-          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<LoginPage />} />
         </Route>
 
         <Route element={< DashBoardLayout/>}>
           <Route path="/products" element={<ProductPage />} />
           <Route path="/categories" element={<Category />} />
         </Route>
-
+    
         <Route path="/users" element={<User />} />
+        <Route path="/home" element={<DashboardPage />} />
+        
+        
         
       </Routes>
       {/* <div className="ml-6 p-6 flex gap-6">
